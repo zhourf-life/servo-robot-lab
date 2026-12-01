@@ -1,0 +1,13 @@
+{
+    "configuration": "default",
+    "documentId": "46931ff7a16f4307311303e6",
+    "documentMicroversion": "14e5b19a56e8873b256da8ce",
+    "elementId": "56484947f23ac3d6d3408f25",
+    "fullConfiguration": "default",
+    "id": "MoY/9AVtqryQJ/Wy/",
+    "isStandardContent": false,
+    "name": "battery_button <1>",
+    "partId": "JHD",
+    "suppressed": false,
+    "type": "Part"
+}

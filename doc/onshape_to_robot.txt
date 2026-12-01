@@ -1,0 +1,6 @@
+ 1. 对于一个模型，新建一个文件夹onshape_export
+ 2. 文件夹下面建立config.json文件
+ 3. json中配置url和outputFormat格式
+ - placo需要urdf格式，配置："outputFormat": "urdf"
+ - mujoco需要mjcf格式，配置："outputFormat": "mujoco"
+ 4. 终端运行：onshape-to-robot 文件夹名  如：onshape-to-robot onshape_export

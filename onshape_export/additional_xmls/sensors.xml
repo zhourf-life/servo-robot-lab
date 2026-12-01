@@ -1,0 +1,17 @@
+<sensor>
+    <gyro site="site_imu" name="sensor_gyro"/>
+    <velocimeter site="site_imu" name="sensor_local_linvel"/>
+    <accelerometer site="site_imu" name="sensor_accelerometer"/>
+    <framezaxis objtype="site" objname="site_imu" name="sensor_upvector"/>
+    <framexaxis objtype="site" objname="site_imu" name="sensor_forwardvector"/>
+    <framelinvel objtype="site" objname="site_imu" name="sensor_global_linvel"/>
+    <frameangvel objtype="site" objname="site_imu" name="sensor_global_angvel"/>
+    <framepos objtype="site" objname="site_imu" name="sensor_position"/>
+    <framequat objtype="site" objname="site_imu" name="sensor_orientation"/>
+    <framelinvel objtype="site" objname="site_right_foot" name="sensor_right_foot_global_linvel"/>
+    <framelinvel objtype="site" objname="site_left_foot" name="sensor_left_foot_global_linvel"/>
+    <framexaxis objtype="site" objname="site_left_foot" name="sensor_left_foot_upvector"/>
+    <framexaxis objtype="site" objname="site_right_foot" name="sensor_right_foot_upvector"/>
+    <framepos objtype="site" objname="site_left_foot" name="sensor_left_foot_pos"/>
+    <framepos objtype="site" objname="site_right_foot" name="sensor_right_foot_pos"/>
+  </sensor>

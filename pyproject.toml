@@ -1,0 +1,45 @@
+[project]
+name = "servo-robot-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "etils==1.14.0",
+    "framesviewer>=1.0.2",
+    "jax==0.8.2",
+    "jaxlib==0.8.2",
+    "jaxtyping>=0.3.3",
+    "matplotlib>=3.10.0",
+    "mediapy>=1.2.2",
+    "onnxruntime>=1.20.1",
+    "playground==0.0.5",
+    "pygame>=2.6.1",
+    "tensorflow>=2.18.0",
+    "tf2onnx>=1.16.1",
+    # ===== 以下为训练/导出链路直接 import 的包 =====
+    # 此前靠 playground 的传递依赖间接可用；显式声明并锁定与 uv.lock
+    # 一致的版本，避免 playground 升级时传递依赖变化导致训练环境悄悄损坏。
+    # jax 生态：brax(PPO 训练) + flax(网络) + orbax-checkpoint(存档)
+    "brax==0.14.2",
+    "flax==0.12.6",
+    "orbax-checkpoint==0.11.36",
+    # 配置容器：env_base / env_main / env_config 直接 import
+    "ml-collections==1.1.0",
+    # 仿真：mujoco / mjx（mujoco-mjx 随 mujoco 4.x 同版本发布）
+    "mujoco==4.0.1",
+    # 数值与日志
+    "numpy>=2.4.6",
+    "tensorboardx==2.6.5",
+]
+[build-system]
+requires = ["setuptools"]
+[tool.setuptools]
+packages = ["servo_robot", "servo_robot.mujoco_sim"]
+
+[tool.setuptools.package-data]
+# XML 模型与 STL/part 网格资源随包安装（get_assets 运行时按目录读取）
+"servo_robot" = ["xmls/*.xml", "xmls/assets/*"]
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

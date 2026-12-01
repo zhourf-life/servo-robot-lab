@@ -1,0 +1,13 @@
+{
+    "configuration": "default",
+    "documentId": "46931ff7a16f4307311303e6",
+    "documentMicroversion": "14e5b19a56e8873b256da8ce",
+    "elementId": "44b7003fb10463641722ac96",
+    "fullConfiguration": "default",
+    "id": "Mg/CuiNDtSw+DGgxb",
+    "isStandardContent": false,
+    "name": "imu <1>",
+    "partId": "JHD",
+    "suppressed": false,
+    "type": "Part"
+}

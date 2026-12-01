@@ -1,0 +1,7 @@
+1. uv init
+2. uv venv
+3. source .venv/bin/activate
+4. 包
+onshape导出mjcf文件：uv add onshape-to-robot
+安装mujoco：uv add playground
+安装brax（含jax、flax）： uv add brax

@@ -1,0 +1,53 @@
+========================================================================
+训练开始 2026-11-27 16:46:12
+========================================================================
+输出目录 : /Users/zhouruifeng/Desktop/workspace_rl/servo-robot-lab/checkpoints/2026_11_27_164611
+命令行参数: {'output_dir': 'checkpoints', 'num_timesteps': 2000000, 'env': 'standing', 'task': 'scene_backlash', 'restore_checkpoint_path': None, 'num_envs': 2048, 'num_minibatches': 32, 'num_evals': 5, 'num_eval_envs': 32, 'episode_length': 1000, 'learning_rate': None, 'num_updates_per_batch': None, 'unroll_length': None, 'entropy_cost': None, 'clipping_epsilon': None, 'discounting': None, 'seed': 0}
+观测维度  : 86  动作维度: 12
+奖励权重  : {'action_rate': -0.25, 'alive': 2.5, 'ang_vel_xy': -0.05, 'feet_air_time': 0.0, 'feet_height': 0.0, 'feet_slip': -0.25, 'joint_pos_limits': -1.0, 'lin_vel_z': -0.5, 'orientation': -0.5, 'stand_still': -0.1, 'termination': -10.0, 'torques': -0.001, 'tracking_ang_vel': 0.0, 'tracking_lin_vel': 0.0}
+tracking_sigma = 0.02
+指令范围   : vx=[0.0, 0.0] vy=[0.0, 0.0] wz=[0.0, 0.0]
+噪声配置   : level=0.0 动作延迟[0,0] IMU延迟[0,0]
+推力配置   : enable=False interval=[5.0, 10.0]s magnitude=[0.05, 0.2]
+动力学随机化: 关闭
+初始状态   : yaw±0.0 rad, base_vel±0.0, joint±0.03
+回合/控制  : episode_length=1000 ctrl_dt=0.02s sim_dt=0.002s
+[11-27 16:46:12 已训练 00小时00分01秒] 运行日志与 tensorboard 事件目录: /Users/zhouruifeng/Desktop/workspace_rl/servo-robot-lab/checkpoints/2026_11_27_164611
+[11-27 16:46:12 已训练 00小时00分01秒] 训练计划: 迭代=52 每迭代采样=40,960 真实环境步=2,129,920 预估墙钟≈1.5h (rollout 0.9h + eval 0.5h)
+[11-27 16:47:45 已训练 00小时01分34秒] eval step=0: reward=-10.8080 ±0.2313 | 回合长度=50 | 每步奖励=-0.2177 | 熵=nan KL=nan lr=nan sps=0
+[11-27 16:47:45 已训练 00小时01分34秒]   奖励分量(回合累计|归一化得分0-1): alive=124.1|1.00  alive_std=32.7
+[11-27 16:47:45 已训练 00小时01分34秒]   代价分量(回合累计): action_rate=76.97  ang_vel_xy=10.40  feet_slip=1.51  joint_pos_limits=0.49  lin_vel_z=2.07  orientation=3.57  stand_still=68.11  termination=10.00  torques=1.42  action_rate_std=22.26  ang_vel_xy_std=1.77  feet_slip_std=0.42  joint_pos_limits_std=0.22  lin_vel_z_std=0.59  orientation_std=0.49  stand_still_std=19.02  termination_std=0.00  torques_std=0.42
+[11-27 16:47:45 已训练 00小时01分34秒] policy_params_fn 触发 (step: 0)，开始保存 checkpoint / 导出 ONNX
+[11-27 16:47:48 已训练 00小时01分36秒] 已保存: checkpoint_0/ + policy_0.onnx (827 KB)
+[11-27 16:58:08 已训练 00小时11分57秒] policy_params_fn 触发 (step: 532480)，开始保存 checkpoint / 导出 ONNX
+[11-27 16:58:09 已训练 00小时11分57秒] 已保存: checkpoint_532480/ + policy_532480.onnx (831 KB)
+[11-27 16:59:32 已训练 00小时13分21秒] eval step=532480: reward=-11.3288 ±0.8978 | 回合长度=131 | 每步奖励=-0.0863 | 熵=-0.0348 KL=0.1579 lr=3.00e-04 sps=866
+[11-27 16:59:32 已训练 00小时13分21秒]   奖励分量(回合累计|归一化得分0-1): alive=328.1|1.00  alive_std=239.3
+[11-27 16:59:32 已训练 00小时13分21秒]   代价分量(回合累计): action_rate=191.87  ang_vel_xy=13.44  feet_slip=3.73  joint_pos_limits=0.13  lin_vel_z=1.48  orientation=4.99  stand_still=175.22  termination=10.00  torques=3.70  action_rate_std=142.97  ang_vel_xy_std=6.82  feet_slip_std=2.55  joint_pos_limits_std=0.19  lin_vel_z_std=0.65  orientation_std=1.29  stand_still_std=127.66  termination_std=0.00  torques_std=2.74
+[11-27 17:09:45 已训练 00小时23分33秒] policy_params_fn 触发 (step: 1064960)，开始保存 checkpoint / 导出 ONNX
+[11-27 17:09:45 已训练 00小时23分34秒] 已保存: checkpoint_1064960/ + policy_1064960.onnx (831 KB)
+[11-27 17:10:59 已训练 00小时24分47秒] ★ 新最优模型: step=1064960 eval/episode_reward=-3.7366
+[11-27 17:10:59 已训练 00小时24分47秒] eval step=1064960: reward=-3.7366 ±4.3693 | 回合长度=890 | 每步奖励=-0.0042 | 熵=-0.0320 KL=0.0264 lr=3.00e-04 sps=870
+[11-27 17:10:59 已训练 00小时24分47秒]   奖励分量(回合累计|归一化得分0-1): alive=2224.0|1.00  alive_std=579.5
+[11-27 17:10:59 已训练 00小时24分47秒]   代价分量(回合累计): action_rate=1132.83  ang_vel_xy=46.95  feet_slip=21.27  joint_pos_limits=0.07  lin_vel_z=2.13  orientation=4.63  stand_still=1055.23  termination=2.50  torques=22.70  action_rate_std=294.51  ang_vel_xy_std=9.66  feet_slip_std=5.29  joint_pos_limits_std=0.15  lin_vel_z_std=0.73  orientation_std=1.38  stand_still_std=268.50  termination_std=4.33  torques_std=5.78
+[11-27 17:21:10 已训练 00小时34分59秒] policy_params_fn 触发 (step: 1597440)，开始保存 checkpoint / 导出 ONNX
+[11-27 17:21:11 已训练 00小时34分59秒] 已保存: checkpoint_1597440/ + policy_1597440.onnx (831 KB)
+[11-27 17:22:25 已训练 00小时36分13秒] ★ 新最优模型: step=1597440 eval/episode_reward=18.8356
+[11-27 17:22:25 已训练 00小时36分13秒] eval step=1597440: reward=18.8356 ±0.3221 | 回合长度=1000 | 每步奖励=0.0188 | 熵=-0.0229 KL=0.0312 lr=3.00e-04 sps=871
+[11-27 17:22:25 已训练 00小时36分13秒]   奖励分量(回合累计|归一化得分0-1): alive=2500.0|1.00  alive_std=0.0
+[11-27 17:22:25 已训练 00小时36分13秒]   代价分量(回合累计): action_rate=662.42  ang_vel_xy=20.44  feet_slip=15.61  joint_pos_limits=0.01  lin_vel_z=0.81  orientation=1.64  stand_still=840.81  termination=0.00  torques=16.49  action_rate_std=12.33  ang_vel_xy_std=1.07  feet_slip_std=0.66  joint_pos_limits_std=0.02  lin_vel_z_std=0.08  orientation_std=0.31  stand_still_std=7.44  termination_std=0.00  torques_std=0.22
+[11-27 17:50:19 已训练 00小时46分52秒] policy_params_fn 触发 (step: 2129920)，开始保存 checkpoint / 导出 ONNX
+[11-27 17:50:19 已训练 00小时46分53秒] 已保存: checkpoint_2129920/ + policy_2129920.onnx (831 KB)
+[11-27 17:51:33 已训练 00小时48分06秒] ★ 新最优模型: step=2129920 eval/episode_reward=33.9896
+[11-27 17:51:33 已训练 00小时48分06秒] eval step=2129920: reward=33.9896 ±0.1397 | 回合长度=1000 | 每步奖励=0.0340 | 熵=0.0016 KL=0.0339 lr=3.00e-04 sps=318
+[11-27 17:51:33 已训练 00小时48分06秒]   奖励分量(回合累计|归一化得分0-1): alive=2500.0|1.00  alive_std=0.0
+[11-27 17:51:33 已训练 00小时48分06秒]   代价分量(回合累计): action_rate=235.26  ang_vel_xy=6.04  feet_slip=6.44  joint_pos_limits=0.00  lin_vel_z=0.25  orientation=0.73  stand_still=544.00  termination=0.00  torques=7.80  action_rate_std=4.77  ang_vel_xy_std=0.33  feet_slip_std=0.30  joint_pos_limits_std=0.00  lin_vel_z_std=0.02  orientation_std=0.09  stand_still_std=4.30  termination_std=0.00  torques_std=0.11
+[11-27 17:51:33 已训练 00小时48分06秒] 最终 best.onnx = policy_2129920.onnx (eval/episode_reward = 33.990, avg_episode_length = 1000.0) -> /Users/zhouruifeng/Desktop/workspace_rl/servo-robot-lab/checkpoints/best.onnx
+[11-27 17:51:33 已训练 00小时48分06秒] 训练结束，总耗时: 00小时48分06秒
+
+========================================================================
+训练结束 2026-11-27 17:51:33 总耗时 00小时48分06秒
+最优模型: step=2129920 eval/episode_reward=33.9896 avg_episode_length=1000.0 -> best.onnx
+各次 eval 奖励: {0: -10.808, 532480: -11.329, 1064960: -3.737, 1597440: 18.836, 2129920: 33.99}
+各次 eval 回合长度: {0: 49.7, 532480: 131.2, 1064960: 889.6, 1597440: 1000.0, 2129920: 1000.0}
+========================================================================

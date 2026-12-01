@@ -1,0 +1,5 @@
+# 查看本次训练
+tensorboard --logdir /Users/zhouruifeng/Desktop/workspace_rl/servo-robot-lab/checkpoints
+
+# 端口被占用时换个端口
+tensorboard --logdir checkpoints --port 6007

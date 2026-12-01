@@ -1,0 +1,13 @@
+{
+    "configuration": "default",
+    "documentId": "46931ff7a16f4307311303e6",
+    "documentMicroversion": "14e5b19a56e8873b256da8ce",
+    "elementId": "45142081c72c651e5819413f",
+    "fullConfiguration": "default",
+    "id": "MfY23cAxldSRbjF5g",
+    "isStandardContent": false,
+    "name": "roll_to_pitch_top <1>",
+    "partId": "JHD",
+    "suppressed": false,
+    "type": "Part"
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://cad.onshape.com/documents/46931ff7a16f4307311303e6/w/9b2cd637afd30f26ecf78f3f/e/c366bfecfb7336a0bb8c60b4",
+  "output_format": "mujoco",
+  "output_filename": "ServoRobot",
+  "freejoint": true,
+  "ignore": [
+    "M3螺丝",
+    "M3螺母",
+    "M3垫片",
+    "螺栓",
+    "垫圈"
+  ],
+  "joint_properties": {
+    "default": {
+      "actuated": true,
+      "type": "position",
+      "range": true
+    }
+  },
+  "drawCollisions": false,
+  "useCollisionsConfigurations": true,
+  "mergeSTLsCollisions": true,
+  "compute_inertia": true,
+  "verbose": true
+}

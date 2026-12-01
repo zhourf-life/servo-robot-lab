@@ -1,0 +1,36 @@
+{
+  "url": "https://cad.onshape.com/documents/46931ff7a16f4307311303e6/w/9b2cd637afd30f26ecf78f3f/e/c366bfecfb7336a0bb8c60b4",
+  "output_format": "mujoco",
+  "output_filename": "ServoRobot",
+  "freejoint": true,
+  "simplify_stls": true,
+  "max_stl_size": 0.1,
+  "ignore": {
+    "*": "collision",
+    "!right_foot_bottom_tpu": "collision",
+    "!left_foot_bottom_tpu": "collision"
+  },
+  "joint_properties": {
+    "default": {
+      "actuated": true,
+      "type": "position",
+      "range": true,
+      "class": "sts3215"
+    }
+  },
+  "additional_xml": ["additional_xmls/joint_properties.xml", "additional_xmls/sensors.xml"],
+  "post_import_commands": [
+    "sed -i '' '/mesh=\"left_foot_bottom_tpu\"/{/name=\"left_foot_bottom_tpu\"/!s/class=\"collision\"/class=\"collision\" name=\"left_foot_bottom_tpu\"/;}' onshape_export/ServoRobot.xml",
+    "sed -i '' '/mesh=\"right_foot_bottom_tpu\"/{/name=\"right_foot_bottom_tpu\"/!s/class=\"collision\"/class=\"collision\" name=\"right_foot_bottom_tpu\"/;}' onshape_export/ServoRobot.xml",
+    "sed -i '' '/<site group=\"3\" name=\"site_imu\"/a\\\n      <!-- Trunk simplified collision body (capsule): catches the trunk when the robot falls; the trunk has an explicit <inertial>, so this geom adds no mass. -->\\\n      <geom name=\"trunk_collision\" type=\"capsule\" class=\"collision\" fromto=\"-0.045 0 -0.045 0.03 0 -0.045\" size=\"0.03\"/>' onshape_export/ServoRobot.xml",
+    "cp onshape_export/scene.xml onshape_export/scene_backlash.xml",
+    "sed -i '' 's/file=\"ServoRobot.xml\"/file=\"ServoRobotBacklash.xml\"/' onshape_export/scene_backlash.xml",
+    "cp onshape_export/ServoRobot.xml onshape_export/ServoRobotBacklash.xml",
+    "perl -pi -e 's|(<joint [^>]*name=\"([^\"]+)\"[^>]*class=\"sts3215\"[^>]*/>)|$1${\\chr(10)}        <joint name=\"${2}_backlash\" pos=\"0 0 0\" axis=\"0 0 1\" class=\"backlash\"/>|' onshape_export/ServoRobotBacklash.xml"
+  ],
+  "drawCollisions": false,
+  "useCollisionsConfigurations": true,
+  "mergeSTLsCollisions": true,
+  "compute_inertia": true,
+  "verbose": true
+}

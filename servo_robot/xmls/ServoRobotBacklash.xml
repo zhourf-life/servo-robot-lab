@@ -1,0 +1,831 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/46931ff7a16f4307311303e6/w/9b2cd637afd30f26ecf78f3f/e/c366bfecfb7336a0bb8c60b4 -->
+<mujoco model="onshape_export">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="onshape_export">
+      <joint frictionloss="0.1" armature="0.005"/>
+      <position kp="50" dampratio="1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+  <!-- Additional additional_xmls/joint_properties.xml -->
+  <default>
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0"/>
+      <joint damping="0.60" frictionloss="0.052" armature="0.028"/>
+      <position kp="17.8" kv="0.0" forcerange="-3.35 3.35"/>
+    </default>
+    <default class="backlash">
+      <!-- +/- 0.5° of backlash -->
+      <joint damping="0.01" frictionloss="0" armature="0.01" limited="true" range="-0.008726646259971648 0.008726646259971648"/>
+    </default>
+  </default>
+  <!-- Additional additional_xmls/sensors.xml -->
+  <sensor>
+    <gyro site="site_imu" name="sensor_gyro"/>
+    <velocimeter site="site_imu" name="sensor_local_linvel"/>
+    <accelerometer site="site_imu" name="sensor_accelerometer"/>
+    <framezaxis objtype="site" objname="site_imu" name="sensor_upvector"/>
+    <framexaxis objtype="site" objname="site_imu" name="sensor_forwardvector"/>
+    <framelinvel objtype="site" objname="site_imu" name="sensor_global_linvel"/>
+    <frameangvel objtype="site" objname="site_imu" name="sensor_global_angvel"/>
+    <framepos objtype="site" objname="site_imu" name="sensor_position"/>
+    <framequat objtype="site" objname="site_imu" name="sensor_orientation"/>
+    <framelinvel objtype="site" objname="site_right_foot" name="sensor_right_foot_global_linvel"/>
+    <framelinvel objtype="site" objname="site_left_foot" name="sensor_left_foot_global_linvel"/>
+    <framexaxis objtype="site" objname="site_left_foot" name="sensor_left_foot_upvector"/>
+    <framexaxis objtype="site" objname="site_right_foot" name="sensor_right_foot_upvector"/>
+    <framepos objtype="site" objname="site_left_foot" name="sensor_left_foot_pos"/>
+    <framepos objtype="site" objname="site_right_foot" name="sensor_right_foot_pos"/>
+  </sensor>
+  <worldbody>
+    <!-- Link trunk -->
+    <body name="trunk" pos="0 0 0" quat="1 0 0 0" childclass="onshape_export">
+      <freejoint name="trunk_freejoint"/>
+      <inertial pos="-0.036644 0.000210522 -0.044374" mass="0.566321" fullinertia="0.0015887 0.00187887 0.0014139 2.12138e-06 -1.07795e-05 1.51268e-06"/>
+      <!-- Part m38 -->
+      <geom type="mesh" class="visual" pos="-0.0752919 0.0153305 -0.13511" quat="5.04044e-17 0 1 1.28567e-16" mesh="m38" material="m38_material"/>
+      <!-- Part m25 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 -0.0250805 0.00450556" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_2 -->
+      <geom type="mesh" class="visual" pos="-0.0154117 -0.01095 -0.0774044" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m38_2 -->
+      <geom type="mesh" class="visual" pos="0.00652011 -0.01 -0.001" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m38" material="m38_material"/>
+      <!-- Part roll_bearing -->
+      <geom type="mesh" class="visual" pos="-0.0577717 0.0353305 -0.04311" quat="2.97603e-17 -0.707107 0 0.707107" mesh="roll_bearing" material="roll_bearing_material"/>
+      <!-- Part m_3 -->
+      <geom type="mesh" class="visual" pos="-0.0353615 0.0373305 -0.12811" quat="1.11022e-16 -0 1 1.38778e-17" mesh="m_3" material="m_3_material"/>
+      <!-- Part trunk_battery_box -->
+      <geom type="mesh" class="visual" pos="-0.0361184 0.000330548 -0.0645217" quat="1 3.66424e-17 0 4.30606e-18" mesh="trunk_battery_box" material="trunk_battery_box_material"/>
+      <!-- Part m38_3 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 -0.0196695 -0.0716301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m25_3 -->
+      <geom type="mesh" class="visual" pos="0.0175883 -0.0250805 -0.0161944" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_4 -->
+      <geom type="mesh" class="visual" pos="-0.0174117 0.00733055 -0.0839101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part m_3_2 -->
+      <geom type="mesh" class="visual" pos="-0.0213615 -0.0366695 -0.12811" quat="1.11022e-16 -0 1 1.38778e-17" mesh="m_3" material="m_3_material"/>
+      <!-- Part m25_4 -->
+      <geom type="mesh" class="visual" pos="-0.00709056 0.029025 0.012" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m25" material="m25_material"/>
+      <!-- Part m38_5 -->
+      <geom type="mesh" class="visual" pos="-0.0139117 0.00733055 -0.0719101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part m25_5 -->
+      <geom type="mesh" class="visual" pos="0.0175883 0.0455805 -0.0161944" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_6 -->
+      <geom type="mesh" class="visual" pos="-0.0139117 0.00533055 -0.0569101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part st3215 -->
+      <geom type="mesh" class="visual" pos="-0.00121174 -0.0229705 -0.030614" quat="2.56075e-17 -1 -1.11774e-17 6.94591e-17" mesh="st3215" material="st3215_material"/>
+      <!-- Part m_3_3 -->
+      <geom type="mesh" class="visual" pos="-0.0353615 -0.0366695 -0.12811" quat="1.11022e-16 -0 1 1.38778e-17" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_7 -->
+      <geom type="mesh" class="visual" pos="-0.0822919 0.0373305 -0.13511" quat="5.04044e-17 0 1 1.28567e-16" mesh="m38" material="m38_material"/>
+      <!-- Part body_bottom -->
+      <geom type="mesh" class="visual" pos="-0.0377717 0.000330548 -0.02411" quat="0.5 0.5 0.5 0.5" mesh="body_bottom" material="body_bottom_material"/>
+      <!-- Part m25_6 -->
+      <geom type="mesh" class="visual" pos="0.0175883 0.0250805 -0.0161944" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_8 -->
+      <geom type="mesh" class="visual" pos="0.0265201 -0.01 -0.001" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m38" material="m38_material"/>
+      <!-- Part m25_7 -->
+      <geom type="mesh" class="visual" pos="0.0115883 -0.014 -0.104294" quat="0.707107 -0 0.707107 -0" mesh="m25" material="m25_material"/>
+      <!-- Part m38_9 -->
+      <geom type="mesh" class="visual" pos="-0.0752919 -0.0146695 -0.13511" quat="5.04044e-17 0 1 1.28567e-16" mesh="m38" material="m38_material"/>
+      <!-- Part m25_8 -->
+      <geom type="mesh" class="visual" pos="-0.0154117 0.01095 -0.0774044" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_9 -->
+      <geom type="mesh" class="visual" pos="0.0115883 -0.014 -0.0672944" quat="0.707107 -0 0.707107 -0" mesh="m25" material="m25_material"/>
+      <!-- Part m25_10 -->
+      <geom type="mesh" class="visual" pos="-0.00709056 -0.029025 0.012" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m25" material="m25_material"/>
+      <!-- Part m38_10 -->
+      <geom type="mesh" class="visual" pos="-0.0752919 -0.0146695 0.03689" quat="6.58829e-18 -5.04044e-17 1.11022e-16 1" mesh="m38" material="m38_material"/>
+      <!-- Part m38_11 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 0.0103305 -0.0696301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m25_11 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 0.0250805 -0.0161944" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_12 -->
+      <geom type="mesh" class="visual" pos="-0.0154117 -0.01095 -0.0923044" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_13 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 0.0250805 0.00450556" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_14 -->
+      <geom type="mesh" class="visual" pos="-0.0154117 0.01095 -0.0923044" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m38_12 -->
+      <geom type="mesh" class="visual" pos="-0.0682919 0.0373305 -0.13511" quat="5.04044e-17 0 1 1.28567e-16" mesh="m38" material="m38_material"/>
+      <!-- Part m25_15 -->
+      <geom type="mesh" class="visual" pos="0.0115883 0.014 -0.0672944" quat="0.707107 -0 0.707107 -0" mesh="m25" material="m25_material"/>
+      <!-- Part m38_13 -->
+      <geom type="mesh" class="visual" pos="-0.0174117 -0.00733055 -0.0839101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part m38_14 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 0.0103305 -0.0496301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m_3_4 -->
+      <geom type="mesh" class="visual" pos="-0.0283615 -0.0146695 0.02989" quat="7.66391e-17 4.64705e-17 -2.23273e-16 -1" mesh="m_3" material="m_3_material"/>
+      <!-- Part m_3_5 -->
+      <geom type="mesh" class="visual" pos="-0.0213615 -0.0366695 0.02989" quat="7.66391e-17 4.64705e-17 -2.23273e-16 -1" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_15 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 0.0203305 -0.0476301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part roll_bearing_2 -->
+      <geom type="mesh" class="visual" pos="-0.0577717 -0.0346695 -0.04311" quat="3.80868e-17 -0.707107 -0 0.707107" mesh="roll_bearing" material="roll_bearing_material"/>
+      <!-- Part bus_servo_adaptor -->
+      <geom type="mesh" class="visual" pos="0.0115883 1.58841e-17 -0.10441" quat="0.5 -0.5 0.5 -0.5" mesh="bus_servo_adaptor" material="bus_servo_adaptor_material"/>
+      <!-- Part m25_16 -->
+      <geom type="mesh" class="visual" pos="0.0175883 -0.0455805 -0.0161944" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m25_17 -->
+      <geom type="mesh" class="visual" pos="-0.0301406 -0.029025 0.012" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m25" material="m25_material"/>
+      <!-- Part m38_16 -->
+      <geom type="mesh" class="visual" pos="-0.0822919 -0.0366695 0.03689" quat="6.58829e-18 -5.04044e-17 1.11022e-16 1" mesh="m38" material="m38_material"/>
+      <!-- Part m25_18 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 -0.0250805 -0.0161944" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_19 -->
+      <geom type="mesh" class="visual" pos="0.0175883 -0.0250805 0.00825556" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_17 -->
+      <geom type="mesh" class="visual" pos="-0.0682919 -0.0366695 0.03689" quat="6.58829e-18 -5.04044e-17 1.11022e-16 1" mesh="m38" material="m38_material"/>
+      <!-- Part m38_18 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 -0.00566945 -0.0946301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m38_19 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 0.00633055 -0.0246301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m38_20 -->
+      <geom type="mesh" class="visual" pos="-0.0174117 -0.0165201 -0.06739" quat="0.5 -0.5 0.5 -0.5" mesh="m38" material="m38_material"/>
+      <!-- Part m25_20 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 0.0455805 -0.0161944" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m38_21 -->
+      <geom type="mesh" class="visual" pos="-0.0139117 1.95632e-17 -0.0719101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part m_3_6 -->
+      <geom type="mesh" class="visual" pos="-0.0283615 -0.0146695 -0.12811" quat="1.11022e-16 -0 1 1.38778e-17" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_22 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 0.0203305 -0.0716301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m38_23 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 -0.0196695 -0.0476301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m38_24 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 -0.00966945 -0.0696301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m25_21 -->
+      <geom type="mesh" class="visual" pos="0.0175883 0.0455805 0.00825556" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_25 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 -0.00566945 -0.0246301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m_3_7 -->
+      <geom type="mesh" class="visual" pos="-0.0283615 0.0153305 0.02989" quat="7.66391e-17 4.64705e-17 -2.23273e-16 -1" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_26 -->
+      <geom type="mesh" class="visual" pos="-0.0139117 -0.00733055 -0.0719101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part imu -->
+      <geom type="mesh" class="visual" pos="-0.0124117 1.13964e-17 -0.10347" quat="0.707107 0 -0.707107 -5.01195e-18" mesh="imu" material="imu_material"/>
+      <!-- Part m38_27 -->
+      <geom type="mesh" class="visual" pos="-0.0682919 -0.0366695 -0.13511" quat="5.04044e-17 0 1 1.28567e-16" mesh="m38" material="m38_material"/>
+      <!-- Part m38_28 -->
+      <geom type="mesh" class="visual" pos="-0.0682919 0.0373305 0.03689" quat="6.58829e-18 -5.04044e-17 1.11022e-16 1" mesh="m38" material="m38_material"/>
+      <!-- Part trunk_bottom -->
+      <geom type="mesh" class="visual" pos="-0.0377717 0.000330548 -0.02411" quat="0.5 0.5 0.5 0.5" mesh="trunk_bottom" material="trunk_bottom_material"/>
+      <!-- Part m38_29 -->
+      <geom type="mesh" class="visual" pos="0.0165201 2.3506e-17 -0.001" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m38" material="m38_material"/>
+      <!-- Part m38_30 -->
+      <geom type="mesh" class="visual" pos="-0.0752919 0.0153305 0.03689" quat="6.58829e-18 -5.04044e-17 1.11022e-16 1" mesh="m38" material="m38_material"/>
+      <!-- Part m38_31 -->
+      <geom type="mesh" class="visual" pos="-0.0822919 -0.0366695 -0.13511" quat="5.04044e-17 0 1 1.28567e-16" mesh="m38" material="m38_material"/>
+      <!-- Part m25_22 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 -0.0455805 0.00450556" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m25_23 -->
+      <geom type="mesh" class="visual" pos="0.0175883 0.0250805 0.00825556" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_32 -->
+      <geom type="mesh" class="visual" pos="0.0265201 0.01 -0.001" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m38" material="m38_material"/>
+      <!-- Part trunk_top -->
+      <geom type="mesh" class="visual" pos="-0.0214117 1.00661e-17 -0.0396534" quat="0.707107 -0 0.707107 8.89512e-17" mesh="trunk_top" material="trunk_top_material"/>
+      <!-- Part m25_24 -->
+      <geom type="mesh" class="visual" pos="0.0115883 0.014 -0.104294" quat="0.707107 -0 0.707107 -0" mesh="m25" material="m25_material"/>
+      <!-- Part battery_button -->
+      <geom type="mesh" class="visual" pos="-0.0727717 0.000330548 -0.11411" quat="0.5 0.5 -0.5 -0.5" mesh="battery_button" material="battery_button_material"/>
+      <!-- Part zero2w -->
+      <geom type="mesh" class="visual" pos="-5.55112e-17 -1.11022e-16 -2.77556e-17" quat="0.5 -0.5 -0.5 0.5" mesh="zero2w" material="zero2w_material"/>
+      <!-- Part m25_25 -->
+      <geom type="mesh" class="visual" pos="-0.0301406 0.029025 0.012" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m25" material="m25_material"/>
+      <!-- Part m25_26 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 0.0455805 0.00450556" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part st3215_2 -->
+      <geom type="mesh" class="visual" pos="-0.00121174 0.0476905 -0.030614" quat="2.56075e-17 -1 -1.11774e-17 6.94591e-17" mesh="st3215" material="st3215_material"/>
+      <!-- Part m_3_8 -->
+      <geom type="mesh" class="visual" pos="-0.0353615 -0.0366695 0.02989" quat="7.66391e-17 4.64705e-17 -2.23273e-16 -1" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_33 -->
+      <geom type="mesh" class="visual" pos="-0.0139117 -0.00533055 -0.0569101" quat="0.707107 -0 0.707107 1.58061e-17" mesh="m38" material="m38_material"/>
+      <!-- Part zero2w_rack -->
+      <geom type="mesh" class="visual" pos="0 0 3.46945e-18" quat="0.5 -0.5 -0.5 0.5" mesh="zero2w_rack" material="zero2w_rack_material"/>
+      <!-- Part m_3_9 -->
+      <geom type="mesh" class="visual" pos="-0.0213615 0.0373305 0.02989" quat="7.66391e-17 4.64705e-17 -2.23273e-16 -1" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_34 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 -0.00966945 -0.0496301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part m25_27 -->
+      <geom type="mesh" class="visual" pos="-0.0194117 -0.0455805 -0.0161944" quat="5.01195e-18 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+      <!-- Part m_3_10 -->
+      <geom type="mesh" class="visual" pos="-0.0283615 0.0153305 -0.12811" quat="1.11022e-16 -0 1 1.38778e-17" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_35 -->
+      <geom type="mesh" class="visual" pos="-0.0707717 0.00633055 -0.0946301" quat="6.3971e-17 -0.707107 -0 0.707107" mesh="m38" material="m38_material"/>
+      <!-- Part body_top -->
+      <geom type="mesh" class="visual" pos="-0.0377717 0.000330548 -0.02411" quat="0.5 0.5 0.5 0.5" mesh="body_top" material="body_top_material"/>
+      <!-- Part m_3_11 -->
+      <geom type="mesh" class="visual" pos="-0.0213615 0.0373305 -0.12811" quat="1.11022e-16 -0 1 1.38778e-17" mesh="m_3" material="m_3_material"/>
+      <!-- Part m25_28 -->
+      <geom type="mesh" class="visual" pos="0.0175883 -0.0455805 0.00825556" quat="0.707107 -0 0.707107 3.03113e-17" mesh="m25" material="m25_material"/>
+      <!-- Part m38_36 -->
+      <geom type="mesh" class="visual" pos="-0.0822919 0.0373305 0.03689" quat="6.58829e-18 -5.04044e-17 1.11022e-16 1" mesh="m38" material="m38_material"/>
+      <!-- Part m_3_12 -->
+      <geom type="mesh" class="visual" pos="-0.0353615 0.0373305 0.02989" quat="7.66391e-17 4.64705e-17 -2.23273e-16 -1" mesh="m_3" material="m_3_material"/>
+      <!-- Part m38_37 -->
+      <geom type="mesh" class="visual" pos="0.00652011 0.01 -0.001" quat="1 -0 -2.22045e-16 7.62837e-18" mesh="m38" material="m38_material"/>
+      <!-- Part 18650 -->
+      <geom type="mesh" class="visual" pos="-0.0873067 -0.00891945 -0.0769217" quat="1 -4.54121e-17 -1.11022e-16 4.30606e-18" mesh="18650" material="18650_material"/>
+      <!-- Part 18650_box -->
+      <geom type="mesh" class="visual" pos="-0.0762717 0.000330548 -0.0445217" quat="9.19499e-17 0.707107 -1.57009e-16 -0.707107" mesh="18650_box" material="18650_box_material"/>
+      <!-- Part 18650_2 -->
+      <geom type="mesh" class="visual" pos="-0.0873067 0.00958055 -0.0769217" quat="1 -4.54121e-17 -1.11022e-16 4.30606e-18" mesh="18650" material="18650_material"/>
+      <!-- Frame site_imu -->
+      <!-- 坐标系修正（重新从 Onshape 导出后需重做）：局部 z 轴(upvector) 需指向 CAD 的"上"(+x)，
+           整机绕 y -90° 后才会在世界系指向 +z。原导出值指向 -x，会把站立误判为倒立
+           （cost_orientation / fall_termination 都依赖 sensor_upvector 的 z 分量）。 -->
+      <site group="3" name="site_imu" pos="-0.0154117 4.92387e-18 -0.10347" quat="0.707107 0 0.707107 0"/>
+      <!-- Trunk simplified collision body (capsule): catches the trunk when the robot falls; the trunk has an explicit <inertial>, so this geom adds no mass. -->
+      <geom name="trunk_collision" type="capsule" class="collision" fromto="-0.045 0 -0.045 0.03 0 -0.045" size="0.03"/>
+      <!-- Link left_hip_roll -->
+      <body name="left_hip_roll" pos="-0.0202617 0.0353305 -0.043114" quat="2.73693e-17 -0.707107 0 -0.707107">
+        <!-- Joint from trunk to left_hip_roll -->
+        <joint axis="0 0 1" name="left_hip_yaw" type="hinge" range="-0.7853981633974492 0.7853981633974474" class="sts3215"/>
+        <joint name="left_hip_yaw_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+        <inertial pos="-0.000541883 -0.0207248 -0.0204556" mass="0.07444" fullinertia="2.2473e-05 1.39872e-05 2.37144e-05 6.38859e-08 1.72714e-08 -1.15274e-06"/>
+        <!-- Part m25_29 -->
+        <geom type="mesh" class="visual" pos="-0.018525 -0.00525 -0.0129844" quat="1.58957e-18 -0.707107 0 0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part left_roll_motor_top -->
+        <geom type="mesh" class="visual" pos="-6.93889e-18 -0.019 -0.02135" quat="0 1 0 0" mesh="left_roll_motor_top" material="left_roll_motor_top_material"/>
+        <!-- Part st3215_3 -->
+        <geom type="mesh" class="visual" pos="-0.000625 -0.025504 -0.00899" quat="2.89096e-16 3.38928e-16 -0.707107 0.707107" mesh="st3215" material="st3215_material"/>
+        <!-- Part left_roll_motor_bottom -->
+        <geom type="mesh" class="visual" pos="0 -0.019 -0.02135" quat="0 1 0 0" mesh="left_roll_motor_bottom" material="left_roll_motor_bottom_material"/>
+        <!-- Part m25_30 -->
+        <geom type="mesh" class="visual" pos="0.017425 -0.009 -0.0297156" quat="1.0651e-16 -0.707107 1.57009e-16 -0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part m25_31 -->
+        <geom type="mesh" class="visual" pos="-0.018525 -0.00525 0.00751556" quat="2.16989e-18 -0.707107 0 0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part m25_32 -->
+        <geom type="mesh" class="visual" pos="0.017425 -0.009 -0.0502156" quat="2.51482e-16 -0.707107 3.14018e-16 -0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part m38_38 -->
+        <geom type="mesh" class="visual" pos="0.0165201 0.007 -0.005" quat="6.71917e-17 -1 -3.46945e-18 3.33067e-16" mesh="m38" material="m38_material"/>
+        <!-- Part m38_39 -->
+        <geom type="mesh" class="visual" pos="0.00952011 2.43356e-16 -0.005" quat="6.71917e-17 -1 -3.46945e-18 3.33067e-16" mesh="m38" material="m38_material"/>
+        <!-- Part m38_40 -->
+        <geom type="mesh" class="visual" pos="0.0235201 2.42773e-16 -0.005" quat="6.71917e-17 -1 -3.46945e-18 3.33067e-16" mesh="m38" material="m38_material"/>
+        <!-- Part m38_41 -->
+        <geom type="mesh" class="visual" pos="0.0165201 -0.007 -0.005" quat="6.71917e-17 -1 -3.46945e-18 3.33067e-16" mesh="m38" material="m38_material"/>
+        <!-- Link left_roll_to_pitch -->
+        <body name="left_roll_to_pitch" pos="0.018425 -0.038004 -0.02135" quat="0.5 0.5 -0.5 -0.5">
+          <!-- Joint from left_hip_roll to left_roll_to_pitch -->
+          <joint axis="0 0 1" name="left_hip_roll" type="hinge" range="-0.2617993877991485 1.658062789394614" class="sts3215"/>
+        <joint name="left_hip_roll_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+          <inertial pos="0.0114736 -0.02551 0.018575" mass="0.02581" fullinertia="1.2015e-05 9.77081e-06 1.27773e-05 2.08613e-06 3.39351e-14 -7.6668e-15"/>
+          <!-- Part m_3_13 -->
+          <geom type="mesh" class="visual" pos="-0.00864226 -0.0229808 0.012075" quat="0.707107 -0.707107 1.57009e-16 -3.92523e-17" mesh="m_3" material="m_3_material"/>
+          <!-- Part roll_to_pitch_down -->
+          <geom type="mesh" class="visual" pos="0.017475 -0.0479808 0.018575" quat="1 -4.80488e-17 5.92805e-17 2.22045e-16" mesh="roll_to_pitch_down" material="roll_to_pitch_down_material"/>
+          <!-- Part m38_42 -->
+          <geom type="mesh" class="visual" pos="0.0382881 -0.0289808 0.025075" quat="0.707107 0.707107 0 3.92523e-17" mesh="m38" material="m38_material"/>
+          <!-- Part m_3_14 -->
+          <geom type="mesh" class="visual" pos="-0.0216423 -0.0229808 0.025075" quat="0.707107 -0.707107 1.57009e-16 -3.92523e-17" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35 -->
+          <geom type="mesh" class="visual" pos="0.03595 -0.0559808 0.018575" quat="7.32409e-28 0.707107 1.90484e-17 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m_3_15 -->
+          <geom type="mesh" class="visual" pos="-0.0216423 -0.0229808 0.012075" quat="0.707107 -0.707107 1.57009e-16 -3.92523e-17" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35_2 -->
+          <geom type="mesh" class="visual" pos="-0.007 -1.38778e-17 0.0395" quat="1 -1.65328e-17 -1.72043e-17 1.11022e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m_3_16 -->
+          <geom type="mesh" class="visual" pos="-0.00864226 -0.0209808 0.025075" quat="0.707107 0.707107 -1.11022e-16 -1.57009e-16" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35_3 -->
+          <geom type="mesh" class="visual" pos="-0.00595 -0.0489808 0.025575" quat="0.707107 3.36296e-16 -0.707107 1.15137e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_4 -->
+          <geom type="mesh" class="visual" pos="0.03595 -0.0489808 0.025575" quat="7.32409e-28 0.707107 1.90484e-17 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m38_43 -->
+          <geom type="mesh" class="visual" pos="0.0382881 -0.0289808 0.012075" quat="0.707107 0.707107 0 3.92523e-17" mesh="m38" material="m38_material"/>
+          <!-- Part m35_5 -->
+          <geom type="mesh" class="visual" pos="0.03595 -0.0489808 0.011575" quat="7.32409e-28 0.707107 1.90484e-17 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m35_6 -->
+          <geom type="mesh" class="visual" pos="-0.00595 -0.0559808 0.018575" quat="0.707107 3.36296e-16 -0.707107 1.15137e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_7 -->
+          <geom type="mesh" class="visual" pos="9.23965e-18 -0.007 -0.00235" quat="2.94074e-30 -1 5.55112e-17 -0" mesh="m35" material="m35_material"/>
+          <!-- Part roll_to_pitch_top -->
+          <geom type="mesh" class="visual" pos="0.017475 -0.0479808 0.018575" quat="1 0 0 0" mesh="roll_to_pitch_top" material="roll_to_pitch_top_material"/>
+          <!-- Part m35_8 -->
+          <geom type="mesh" class="visual" pos="3.3606e-18 0.007 0.0395" quat="1 -1.65328e-17 -1.72043e-17 1.11022e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_9 -->
+          <geom type="mesh" class="visual" pos="1.65425e-17 0.007 -0.00235" quat="2.94074e-30 -1 5.55112e-17 -0" mesh="m35" material="m35_material"/>
+          <!-- Part m35_10 -->
+          <geom type="mesh" class="visual" pos="0.007 -1.38778e-17 -0.00235" quat="2.94074e-30 -1 5.55112e-17 -0" mesh="m35" material="m35_material"/>
+          <!-- Part m35_11 -->
+          <geom type="mesh" class="visual" pos="-0.00595 -0.0489808 0.011575" quat="0.707107 3.36296e-16 -0.707107 1.15137e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_12 -->
+          <geom type="mesh" class="visual" pos="-0.007 -1.38778e-17 -0.00235" quat="2.94074e-30 -1 5.55112e-17 -0" mesh="m35" material="m35_material"/>
+          <!-- Part m38_44 -->
+          <geom type="mesh" class="visual" pos="0.0252881 -0.0289808 0.012075" quat="0.707107 0.707107 0 3.92523e-17" mesh="m38" material="m38_material"/>
+          <!-- Part m35_13 -->
+          <geom type="mesh" class="visual" pos="2.38133e-17 -0.007 0.0395" quat="1 -1.65328e-17 -1.72043e-17 1.11022e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_14 -->
+          <geom type="mesh" class="visual" pos="0.03595 -0.0419808 0.018575" quat="7.32409e-28 0.707107 1.90484e-17 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m35_15 -->
+          <geom type="mesh" class="visual" pos="0.007 -1.38778e-17 0.0395" quat="1 -1.65328e-17 -1.72043e-17 1.11022e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_16 -->
+          <geom type="mesh" class="visual" pos="-0.00595 -0.0419808 0.018575" quat="0.707107 3.36296e-16 -0.707107 1.15137e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m38_45 -->
+          <geom type="mesh" class="visual" pos="0.0252881 -0.0289808 0.025075" quat="0.707107 0.707107 0 3.92523e-17" mesh="m38" material="m38_material"/>
+          <!-- Link left_thigh -->
+          <body name="left_thigh" pos="0.03345 -0.0489808 0.018575" quat="0.5 0.5 0.5 0.5">
+            <!-- Joint from left_roll_to_pitch to left_thigh -->
+            <joint axis="0 0 1" name="left_hip_pitch" type="hinge" range="-1.745329251994333 1.745329251994326" class="sts3215"/>
+        <joint name="left_hip_pitch_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+            <inertial pos="-0.039004 -1.08279e-17 -0.0190314" mass="0.13102" fullinertia="2.16734e-05 0.000116128 0.000109316 -7.18641e-19 -1.91218e-19 1.66452e-19"/>
+            <!-- Part m25_33 -->
+            <geom type="mesh" class="visual" pos="-0.032754 -0.0288656 -0.03695" quat="1.51361e-15 0.707107 0.707107 -1.4786e-15" mesh="m25" material="m25_material"/>
+            <!-- Part m25_34 -->
+            <geom type="mesh" class="visual" pos="-0.049004 0.00836556 -0.001" quat="0.707107 -4.00386e-16 -5.30539e-16 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part m25_35 -->
+            <geom type="mesh" class="visual" pos="-0.045254 -0.0288656 -0.03695" quat="1.51361e-15 0.707107 0.707107 -1.4786e-15" mesh="m25" material="m25_material"/>
+            <!-- Part m25_36 -->
+            <geom type="mesh" class="visual" pos="-0.045254 -0.00836556 -0.03695" quat="1.51361e-15 0.707107 0.707107 -1.4786e-15" mesh="m25" material="m25_material"/>
+            <!-- Part st3215_4 -->
+            <geom type="mesh" class="visual" pos="-0.0125 -0.01236 -0.01905" quat="0.707107 -2.0873e-16 0.707107 5.15154e-16" mesh="st3215" material="st3215_material"/>
+            <!-- Part m25_37 -->
+            <geom type="mesh" class="visual" pos="-0.029004 0.0288656 -0.001" quat="0.707107 -4.00386e-16 -5.30539e-16 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part m25_38 -->
+            <geom type="mesh" class="visual" pos="-0.032754 -0.00836556 -0.03695" quat="1.51361e-15 0.707107 0.707107 -1.4786e-15" mesh="m25" material="m25_material"/>
+            <!-- Part m25_39 -->
+            <geom type="mesh" class="visual" pos="-0.049004 0.0288656 -0.001" quat="0.707107 -4.00386e-16 -5.30539e-16 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part thigh -->
+            <geom type="mesh" class="visual" pos="-0.019004 2.28983e-16 -0.018425" quat="0.5 0.5 -0.5 0.5" mesh="thigh" material="thigh_material"/>
+            <!-- Part m25_40 -->
+            <geom type="mesh" class="visual" pos="-0.029004 0.00836556 -0.001" quat="0.707107 -4.00386e-16 -5.30539e-16 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part st3215_5 -->
+            <geom type="mesh" class="visual" pos="-0.065508 0.01236 -0.01905" quat="1.79982e-16 0.707107 6.54976e-16 -0.707107" mesh="st3215" material="st3215_material"/>
+            <!-- Link left_leg -->
+            <body name="left_leg" pos="-0.078008 2.35922e-16 4.5121e-16" quat="6.96115e-16 1.01292e-16 1 -1.22203e-15">
+              <!-- Joint from left_thigh to left_leg -->
+              <joint axis="0 0 1" name="left_knee" type="hinge" range="-1.8325957145940417 1.8325957145940506" class="sts3215"/>
+        <joint name="left_knee_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+              <inertial pos="0.0412592 -0.00756769 0.019" mass="0.02755" fullinertia="1.8262e-05 4.70934e-05 3.71826e-05 9.21808e-06 8.00387e-11 -2.34766e-11"/>
+              <!-- Part m35_17 -->
+              <geom type="mesh" class="visual" pos="0.082 -0.025 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_18 -->
+              <geom type="mesh" class="visual" pos="-0.007 -6.93889e-18 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part m35_19 -->
+              <geom type="mesh" class="visual" pos="0.089 -0.018 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part m35_20 -->
+              <geom type="mesh" class="visual" pos="0.007 -1.38778e-17 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_21 -->
+              <geom type="mesh" class="visual" pos="0.096 -0.025 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part m35_22 -->
+              <geom type="mesh" class="visual" pos="0 0.007 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_23 -->
+              <geom type="mesh" class="visual" pos="0.096 -0.025 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_24 -->
+              <geom type="mesh" class="visual" pos="-0.007 -1.38778e-17 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_25 -->
+              <geom type="mesh" class="visual" pos="0.089 -0.032 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_26 -->
+              <geom type="mesh" class="visual" pos="0.089 -0.032 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part m35_27 -->
+              <geom type="mesh" class="visual" pos="0 0.007 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part m35_28 -->
+              <geom type="mesh" class="visual" pos="0.082 -0.025 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part leg -->
+              <geom type="mesh" class="visual" pos="0.05 -6.93889e-18 -0.006" quat="1 0 0 0" mesh="leg" material="leg_material"/>
+              <!-- Part m35_29 -->
+              <geom type="mesh" class="visual" pos="0.089 -0.018 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_30 -->
+              <geom type="mesh" class="visual" pos="0 -0.007 0.041" quat="1 -5.40734e-16 -8.88178e-16 4.63171e-16" mesh="m35" material="m35_material"/>
+              <!-- Part m35_31 -->
+              <geom type="mesh" class="visual" pos="0 -0.007 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Part m35_32 -->
+              <geom type="mesh" class="visual" pos="0.007 -1.38778e-17 -0.003" quat="5.55112e-17 1 1.54074e-30 4.93038e-32" mesh="m35" material="m35_material"/>
+              <!-- Link left_heel -->
+              <body name="left_heel" pos="0.089 -0.025 -2.77648e-18" quat="0 1 0 0">
+                <!-- Joint from left_leg to left_heel -->
+                <joint axis="0 0 1" name="left_foot_pitch" type="hinge" range="-0.43633231299857794 1.396263401595468" class="sts3215"/>
+        <joint name="left_foot_pitch_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+                <inertial pos="-0.0146525 -0.0193618 -0.0187374" mass="0.13302" fullinertia="7.11023e-05 3.43747e-05 8.32871e-05 -4.95503e-07 -2.11308e-07 8.04526e-07"/>
+                <!-- Part m25_41 -->
+                <geom type="mesh" class="visual" pos="-0.029004 0.0288656 -0.001" quat="0.707107 1.22805e-15 -3.78426e-16 -0.707107" mesh="m25" material="m25_material"/>
+                <!-- Part m25_42 -->
+                <geom type="mesh" class="visual" pos="-0.029004 -0.02035 -0.0472906" quat="0.5 -0.5 -0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part heel_left -->
+                <geom type="mesh" class="visual" pos="-0.019004 0.136225 -0.018425" quat="1.29995e-15 -0.707107 0.707107 -3.76911e-16" mesh="heel_left" material="heel_left_material"/>
+                <!-- Part m25_43 -->
+                <geom type="mesh" class="visual" pos="-0.029004 0.00836556 -0.001" quat="0.707107 1.22805e-15 -3.78426e-16 -0.707107" mesh="m25" material="m25_material"/>
+                <!-- Part st3215_6 -->
+                <geom type="mesh" class="visual" pos="-0.0125 -0.0384 -0.006065" quat="0.5 -0.5 0.5 -0.5" mesh="st3215" material="st3215_material"/>
+                <!-- Part m25_44 -->
+                <geom type="mesh" class="visual" pos="-0.032754 -0.0563 -0.0100594" quat="0.5 0.5 0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part m25_45 -->
+                <geom type="mesh" class="visual" pos="-0.032754 -0.0563 0.0104406" quat="0.5 0.5 0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part m25_46 -->
+                <geom type="mesh" class="visual" pos="-0.032754 0.0288656 -0.03795" quat="1.56828e-15 -0.707107 0.707107 -2.6498e-16" mesh="m25" material="m25_material"/>
+                <!-- Part m25_47 -->
+                <geom type="mesh" class="visual" pos="-0.029004 -0.02035 -0.0267906" quat="0.5 -0.5 -0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part st3215_7 -->
+                <geom type="mesh" class="visual" pos="-0.0125 -0.01236 -0.01905" quat="0.707107 5.60879e-16 0.707107 3.49249e-16" mesh="st3215" material="st3215_material"/>
+                <!-- Part m25_48 -->
+                <geom type="mesh" class="visual" pos="-0.032754 0.00836556 -0.03795" quat="1.56828e-15 -0.707107 0.707107 -2.6498e-16" mesh="m25" material="m25_material"/>
+                <!-- Link left_foot -->
+                <body name="left_foot" pos="1.38778e-15 -0.01935 -0.018425" quat="0.5 0.5 -0.5 0.5">
+                  <!-- Joint from left_heel to left_foot -->
+                  <joint axis="0 0 1" name="left_foot_roll" type="hinge" range="-0.34906585039886057 0.3490658503988712" class="sts3215"/>
+        <joint name="left_foot_roll_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+                  <inertial pos="-0.000202505 -0.0309233 0.00859185" mass="0.0798907" fullinertia="7.44586e-05 7.46294e-05 2.56109e-05 3.65333e-07 -1.37164e-08 -2.27988e-06"/>
+                  <!-- Part m35_33 -->
+                  <geom type="mesh" class="visual" pos="-0.00335 -0.044215 -0.0212055" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_34 -->
+                  <geom type="mesh" class="visual" pos="-1.34397e-17 0.007 0.0405" quat="0.707107 4.98632e-17 -8.83813e-17 -0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_35 -->
+                  <geom type="mesh" class="visual" pos="0.007 1.11022e-16 0.0405" quat="0.707107 4.98632e-17 -8.83813e-17 -0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_36 -->
+                  <geom type="mesh" class="visual" pos="-1.92721e-17 -0.007 0.0405" quat="0.707107 4.98632e-17 -8.83813e-17 -0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_37 -->
+                  <geom type="mesh" class="visual" pos="0.00335 -0.044215 0.0207945" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_38 -->
+                  <geom type="mesh" class="visual" pos="-7.66518e-18 0.007 -0.003" quat="1.23559e-15 -0.707107 0.707107 -1.42694e-15" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_39 -->
+                  <geom type="mesh" class="visual" pos="-0.01445 -0.026215 0.0181617" quat="0.707107 5.29146e-21 -0.707107 -4.45472e-17" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_40 -->
+                  <geom type="mesh" class="visual" pos="-0.01445 -0.026215 -0.00783831" quat="0.707107 5.29146e-21 -0.707107 -4.45472e-17" mesh="m35" material="m35_material"/>
+                  <!-- Part ss_10 -->
+                  <geom type="mesh" class="visual" pos="-0.00135313 -0.0238087 0.0239605" quat="0.707107 -0.707107 -4.59869e-17 -1.17405e-16" mesh="ss_10" material="ss_10_material"/>
+                  <!-- Part ss_10_2 -->
+                  <geom type="mesh" class="visual" pos="-0.00135312 -0.0238087 -0.0208" quat="0.707107 -0.707107 1.892e-15 8.75173e-16" mesh="ss_10" material="ss_10_material"/>
+                  <!-- Part m35_41 -->
+                  <geom type="mesh" class="visual" pos="-0.01445 -0.0344009 0.0552245" quat="0.707107 5.29146e-21 -0.707107 -4.45472e-17" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_42 -->
+                  <geom type="mesh" class="visual" pos="0.007 1.11022e-16 -0.003" quat="1.23559e-15 -0.707107 0.707107 -1.42694e-15" mesh="m35" material="m35_material"/>
+                  <!-- Part left_foot_top -->
+                  <geom type="mesh" class="visual" pos="-0.01145 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="left_foot_top" material="left_foot_top_material"/>
+                  <!-- Part left_foot_bottom_tpu -->
+                  <geom type="mesh" class="visual" pos="-0.01035 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="left_foot_bottom_tpu" material="left_foot_bottom_tpu_material"/>
+                  <geom type="mesh" class="collision" name="left_foot_bottom_tpu" pos="-0.01035 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="left_foot_bottom_tpu" material="left_foot_bottom_tpu_material"/>
+                  <!-- Part left_foot_side -->
+                  <geom type="mesh" class="visual" pos="-0.01145 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="left_foot_side" material="left_foot_side_material"/>
+                  <!-- Part m35_43 -->
+                  <geom type="mesh" class="visual" pos="-0.00335 -0.044215 0.0327945" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part left_foot_bottom_pla -->
+                  <geom type="mesh" class="visual" pos="-0.01035 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="left_foot_bottom_pla" material="left_foot_bottom_pla_material"/>
+                  <!-- Part m35_44 -->
+                  <geom type="mesh" class="visual" pos="-0.01445 -0.026215 -0.0313258" quat="0.707107 5.29146e-21 -0.707107 -4.45472e-17" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_45 -->
+                  <geom type="mesh" class="visual" pos="-1.34976e-17 -0.007 -0.003" quat="1.23559e-15 -0.707107 0.707107 -1.42694e-15" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_46 -->
+                  <geom type="mesh" class="visual" pos="0.00335 -0.044215 -0.00920547" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_47 -->
+                  <geom type="mesh" class="visual" pos="-0.01445 -0.026215 0.0416492" quat="0.707107 5.29146e-21 -0.707107 -4.45472e-17" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_48 -->
+                  <geom type="mesh" class="visual" pos="-7.27089e-18 -0.044215 0.00579453" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_49 -->
+                  <geom type="mesh" class="visual" pos="-0.007 5.55112e-17 0.0405" quat="0.707107 4.98632e-17 -8.83813e-17 -0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_50 -->
+                  <geom type="mesh" class="visual" pos="-0.007 5.55112e-17 -0.003" quat="1.23559e-15 -0.707107 0.707107 -1.42694e-15" mesh="m35" material="m35_material"/>
+                  <!-- Frame site_left_foot -->
+                  <site group="3" name="site_left_foot" pos="-8.1041e-18 -0.046215 0.00579453" quat="1.68379e-16 1.38363e-16 0.707107 -0.707107"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Link right_hip_roll -->
+      <body name="right_hip_roll" pos="-0.0202617 -0.0353305 -0.043114" quat="7.30475e-18 -0.707107 0 -0.707107">
+        <!-- Joint from trunk to right_hip_roll -->
+        <joint axis="0 0 1" name="right_hip_yaw" type="hinge" range="-0.7853981633974474 0.7853981633974492" class="sts3215"/>
+        <joint name="right_hip_yaw_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+        <inertial pos="-0.000541883 0.0207248 -0.0204556" mass="0.07444" fullinertia="2.2473e-05 1.39872e-05 2.37144e-05 -6.38859e-08 1.72714e-08 1.15274e-06"/>
+        <!-- Part m38_46 -->
+        <geom type="mesh" class="visual" pos="0.00952011 -5.21932e-19 -0.005" quat="8.793e-15 -1 7.49401e-16 -3.72792e-16" mesh="m38" material="m38_material"/>
+        <!-- Part m25_49 -->
+        <geom type="mesh" class="visual" pos="-0.018525 0.00525 -0.0129844" quat="1.46553e-17 -0.707107 1.57009e-16 0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part m25_50 -->
+        <geom type="mesh" class="visual" pos="-0.018525 0.00525 0.00751556" quat="2.56062e-17 -0.707107 -0 0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part st3215_8 -->
+        <geom type="mesh" class="visual" pos="-0.000625 0.025504 -0.03371" quat="1.61211e-16 -4.67848e-16 -0.707107 -0.707107" mesh="st3215" material="st3215_material"/>
+        <!-- Part m38_47 -->
+        <geom type="mesh" class="visual" pos="0.0165201 -0.007 -0.005" quat="8.793e-15 -1 7.49401e-16 -3.72792e-16" mesh="m38" material="m38_material"/>
+        <!-- Part m25_51 -->
+        <geom type="mesh" class="visual" pos="0.017425 0.009 -0.0502156" quat="1.90909e-25 -0.707107 0 -0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part m38_48 -->
+        <geom type="mesh" class="visual" pos="0.0235201 -5.21932e-19 -0.005" quat="8.793e-15 -1 7.49401e-16 -3.72792e-16" mesh="m38" material="m38_material"/>
+        <!-- Part right_roll_motor_top -->
+        <geom type="mesh" class="visual" pos="0 0.019 -0.02135" quat="0 1 0 0" mesh="right_roll_motor_top" material="right_roll_motor_top_material"/>
+        <!-- Part right_roll_motor_bottom -->
+        <geom type="mesh" class="visual" pos="0 0.019 -0.02135" quat="0 1 0 0" mesh="right_roll_motor_bottom" material="right_roll_motor_bottom_material"/>
+        <!-- Part m25_52 -->
+        <geom type="mesh" class="visual" pos="0.017425 0.009 -0.0297156" quat="1.90909e-25 -0.707107 0 -0.707107" mesh="m25" material="m25_material"/>
+        <!-- Part m38_49 -->
+        <geom type="mesh" class="visual" pos="0.0165201 0.007 -0.005" quat="8.793e-15 -1 7.49401e-16 -3.72792e-16" mesh="m38" material="m38_material"/>
+        <!-- Link right_roll_to_pitch -->
+        <body name="right_roll_to_pitch" pos="0.018425 0.038004 -0.02135" quat="0.707107 8.06644e-17 -0.707107 -5.02464e-16">
+          <!-- Joint from right_hip_roll to right_roll_to_pitch -->
+          <joint axis="0 0 1" name="right_hip_roll" type="hinge" range="-1.6580627893946132 0.2617993877991494" class="sts3215"/>
+        <joint name="right_hip_roll_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+          <inertial pos="-0.02551 0.0114736 0.018575" mass="0.02581" fullinertia="9.77081e-06 1.2015e-05 1.27773e-05 2.08613e-06 7.6668e-15 -3.39351e-14"/>
+          <!-- Part m35_51 -->
+          <geom type="mesh" class="visual" pos="-0.0559808 -0.00595 0.018575" quat="0.5 0.5 0.5 -0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m35_52 -->
+          <geom type="mesh" class="visual" pos="0.007 -5.63295e-16 -0.00235" quat="3.7046e-17 -0.707107 -0.707107 -1.09299e-16" mesh="m35" material="m35_material"/>
+          <!-- Part roll_to_pitch_down_2 -->
+          <geom type="mesh" class="visual" pos="-0.0479808 0.017475 0.018575" quat="3.7046e-17 -0.707107 -0.707107 -1.09299e-16" mesh="roll_to_pitch_down" material="roll_to_pitch_down_material"/>
+          <!-- Part m38_50 -->
+          <geom type="mesh" class="visual" pos="-0.0289808 0.0252881 0.025075" quat="0.5 -0.5 -0.5 0.5" mesh="m38" material="m38_material"/>
+          <!-- Part m35_53 -->
+          <geom type="mesh" class="visual" pos="-0.0419808 0.03595 0.018575" quat="0.5 -0.5 0.5 0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m35_54 -->
+          <geom type="mesh" class="visual" pos="-0.0489808 -0.00595 0.025575" quat="0.5 0.5 0.5 -0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m35_55 -->
+          <geom type="mesh" class="visual" pos="0.007 -5.49417e-16 0.0395" quat="0.707107 3.75168e-17 -1.114e-16 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m_3_17 -->
+          <geom type="mesh" class="visual" pos="-0.0229808 -0.00864226 0.012075" quat="0.5 0.5 0.5 0.5" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35_56 -->
+          <geom type="mesh" class="visual" pos="2.77556e-17 -0.007 0.0395" quat="0.707107 3.75168e-17 -1.114e-16 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m35_57 -->
+          <geom type="mesh" class="visual" pos="2.77556e-17 -0.007 -0.00235" quat="3.7046e-17 -0.707107 -0.707107 -1.09299e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_58 -->
+          <geom type="mesh" class="visual" pos="-0.007 -5.58341e-16 -0.00235" quat="3.7046e-17 -0.707107 -0.707107 -1.09299e-16" mesh="m35" material="m35_material"/>
+          <!-- Part m35_59 -->
+          <geom type="mesh" class="visual" pos="-0.0419808 -0.00595 0.018575" quat="0.5 0.5 0.5 -0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m_3_18 -->
+          <geom type="mesh" class="visual" pos="-0.0229808 -0.0216423 0.012075" quat="0.5 0.5 0.5 0.5" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35_60 -->
+          <geom type="mesh" class="visual" pos="-0.0559808 0.03595 0.018575" quat="0.5 -0.5 0.5 0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m38_51 -->
+          <geom type="mesh" class="visual" pos="-0.0289808 0.0252881 0.012075" quat="0.5 -0.5 -0.5 0.5" mesh="m38" material="m38_material"/>
+          <!-- Part m35_61 -->
+          <geom type="mesh" class="visual" pos="-0.0489808 0.03595 0.011575" quat="0.5 -0.5 0.5 0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m35_62 -->
+          <geom type="mesh" class="visual" pos="-0.007 -5.58341e-16 0.0395" quat="0.707107 3.75168e-17 -1.114e-16 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m35_63 -->
+          <geom type="mesh" class="visual" pos="2.08167e-17 0.007 0.0395" quat="0.707107 3.75168e-17 -1.114e-16 0.707107" mesh="m35" material="m35_material"/>
+          <!-- Part m_3_19 -->
+          <geom type="mesh" class="visual" pos="-0.0229808 -0.00864226 0.025075" quat="0.5 0.5 0.5 0.5" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35_64 -->
+          <geom type="mesh" class="visual" pos="-0.0489808 0.03595 0.025575" quat="0.5 -0.5 0.5 0.5" mesh="m35" material="m35_material"/>
+          <!-- Part m35_65 -->
+          <geom type="mesh" class="visual" pos="-0.0489808 -0.00595 0.011575" quat="0.5 0.5 0.5 -0.5" mesh="m35" material="m35_material"/>
+          <!-- Part roll_to_pitch_top_2 -->
+          <geom type="mesh" class="visual" pos="-0.0479808 0.017475 0.018575" quat="3.7046e-17 -0.707107 -0.707107 -1.09299e-16" mesh="roll_to_pitch_top" material="roll_to_pitch_top_material"/>
+          <!-- Part m38_52 -->
+          <geom type="mesh" class="visual" pos="-0.0289808 0.0382881 0.012075" quat="0.5 -0.5 -0.5 0.5" mesh="m38" material="m38_material"/>
+          <!-- Part m38_53 -->
+          <geom type="mesh" class="visual" pos="-0.0289808 0.0382881 0.025075" quat="0.5 -0.5 -0.5 0.5" mesh="m38" material="m38_material"/>
+          <!-- Part m_3_20 -->
+          <geom type="mesh" class="visual" pos="-0.0229808 -0.0216423 0.025075" quat="0.5 0.5 0.5 0.5" mesh="m_3" material="m_3_material"/>
+          <!-- Part m35_66 -->
+          <geom type="mesh" class="visual" pos="1.38778e-17 0.007 -0.00235" quat="3.7046e-17 -0.707107 -0.707107 -1.09299e-16" mesh="m35" material="m35_material"/>
+          <!-- Link right_thigh -->
+          <body name="right_thigh" pos="-0.0489808 0.03345 0.018575" quat="0.707107 -0.707107 0 -3.61181e-17">
+            <!-- Joint from right_roll_to_pitch to right_thigh -->
+            <joint axis="0 0 1" name="right_hip_pitch" type="hinge" range="-1.7453292519943313 1.7453292519943278" class="sts3215"/>
+        <joint name="right_hip_pitch_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+            <inertial pos="-0.039004 -2.03832e-18 -0.0190314" mass="0.13102" fullinertia="2.16734e-05 0.000116128 0.000109316 -1.55837e-20 1.55907e-19 -4.21929e-20"/>
+            <!-- Part m25_53 -->
+            <geom type="mesh" class="visual" pos="-0.045254 -0.0288656 -0.03695" quat="1.58163e-16 -0.707107 -0.707107 7.36355e-16" mesh="m25" material="m25_material"/>
+            <!-- Part m25_54 -->
+            <geom type="mesh" class="visual" pos="-0.029004 0.00836556 -0.001" quat="0.707107 -7.36289e-16 -6.30434e-15 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part m25_55 -->
+            <geom type="mesh" class="visual" pos="-0.049004 0.00836556 -0.001" quat="0.707107 -7.36289e-16 -6.30434e-15 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part st3215_9 -->
+            <geom type="mesh" class="visual" pos="-0.0125 -0.01236 -0.01905" quat="0.707107 0 0.707107 0" mesh="st3215" material="st3215_material"/>
+            <!-- Part thigh_2 -->
+            <geom type="mesh" class="visual" pos="-0.019004 2.08167e-17 -0.018425" quat="0.5 0.5 -0.5 0.5" mesh="thigh" material="thigh_material"/>
+            <!-- Part m25_56 -->
+            <geom type="mesh" class="visual" pos="-0.045254 -0.00836556 -0.03695" quat="1.58163e-16 -0.707107 -0.707107 7.36355e-16" mesh="m25" material="m25_material"/>
+            <!-- Part m25_57 -->
+            <geom type="mesh" class="visual" pos="-0.032754 -0.00836556 -0.03695" quat="2.83425e-16 0.707107 0.707107 -6.48038e-16" mesh="m25" material="m25_material"/>
+            <!-- Part m25_58 -->
+            <geom type="mesh" class="visual" pos="-0.049004 0.0288656 -0.001" quat="0.707107 -7.36289e-16 -6.30434e-15 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part m25_59 -->
+            <geom type="mesh" class="visual" pos="-0.029004 0.0288656 -0.001" quat="0.707107 -7.36289e-16 -6.30434e-15 -0.707107" mesh="m25" material="m25_material"/>
+            <!-- Part m25_60 -->
+            <geom type="mesh" class="visual" pos="-0.032754 -0.0288656 -0.03695" quat="2.83425e-16 0.707107 0.707107 -6.48038e-16" mesh="m25" material="m25_material"/>
+            <!-- Part st3215_10 -->
+            <geom type="mesh" class="visual" pos="-0.065508 0.01236 -0.01905" quat="1.33917e-16 0.707107 3.14018e-16 -0.707107" mesh="st3215" material="st3215_material"/>
+            <!-- Link right_leg -->
+            <body name="right_leg" pos="-0.078008 -1.17961e-16 -1.047e-15" quat="1.164e-15 2.72589e-15 -1 -8.38239e-16">
+              <!-- Joint from right_thigh to right_leg -->
+              <joint axis="0 0 1" name="right_knee" type="hinge" range="-1.8325957145940417 1.8325957145940506" class="sts3215"/>
+        <joint name="right_knee_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+              <inertial pos="0.0412592 0.00756769 0.019" mass="0.02755" fullinertia="1.8262e-05 4.70934e-05 3.71826e-05 -9.21808e-06 -8.00387e-11 -2.34766e-11"/>
+              <!-- Part m35_67 -->
+              <geom type="mesh" class="visual" pos="0.007 6.93889e-18 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_68 -->
+              <geom type="mesh" class="visual" pos="0.007 6.93889e-18 -0.003" quat="5.55112e-17 1 -6.91486e-30 -1.67633e-30" mesh="m35" material="m35_material"/>
+              <!-- Part m35_69 -->
+              <geom type="mesh" class="visual" pos="0.096 0.025 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_70 -->
+              <geom type="mesh" class="visual" pos="5.55112e-17 -0.007 -0.003" quat="5.55112e-17 1 -6.91486e-30 -1.67633e-30" mesh="m35" material="m35_material"/>
+              <!-- Part m35_71 -->
+              <geom type="mesh" class="visual" pos="0.082 0.025 -0.003" quat="0 1 0 0" mesh="m35" material="m35_material"/>
+              <!-- Part leg_2 -->
+              <geom type="mesh" class="visual" pos="0.05 6.93889e-18 0.044" quat="0 1 0 0" mesh="leg" material="leg_material"/>
+              <!-- Part m35_72 -->
+              <geom type="mesh" class="visual" pos="0.096 0.025 -0.003" quat="0 1 0 0" mesh="m35" material="m35_material"/>
+              <!-- Part m35_73 -->
+              <geom type="mesh" class="visual" pos="-0.007 6.93889e-18 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_74 -->
+              <geom type="mesh" class="visual" pos="2.77556e-17 0.007 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_75 -->
+              <geom type="mesh" class="visual" pos="0.089 0.018 -0.003" quat="0 1 0 0" mesh="m35" material="m35_material"/>
+              <!-- Part m35_76 -->
+              <geom type="mesh" class="visual" pos="0.089 0.018 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_77 -->
+              <geom type="mesh" class="visual" pos="5.55112e-17 0.007 -0.003" quat="5.55112e-17 1 -6.91486e-30 -1.67633e-30" mesh="m35" material="m35_material"/>
+              <!-- Part m35_78 -->
+              <geom type="mesh" class="visual" pos="0.082 0.025 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_79 -->
+              <geom type="mesh" class="visual" pos="0.089 0.032 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_80 -->
+              <geom type="mesh" class="visual" pos="0.089 0.032 -0.003" quat="0 1 0 0" mesh="m35" material="m35_material"/>
+              <!-- Part m35_81 -->
+              <geom type="mesh" class="visual" pos="5.55112e-17 -0.007 0.041" quat="1 4.38286e-16 1.11022e-16 2.6973e-29" mesh="m35" material="m35_material"/>
+              <!-- Part m35_82 -->
+              <geom type="mesh" class="visual" pos="-0.007 6.93889e-18 -0.003" quat="5.55112e-17 1 -6.91486e-30 -1.67633e-30" mesh="m35" material="m35_material"/>
+              <!-- Link right_heel -->
+              <body name="right_heel" pos="0.089 0.025 6.82661e-18" quat="0 1 0 0">
+                <!-- Joint from right_leg to right_heel -->
+                <joint axis="0 0 1" name="right_foot_pitch" type="hinge" range="-1.3962634015954574 0.4363323129985886" class="sts3215"/>
+        <joint name="right_foot_pitch_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+                <inertial pos="-0.0146525 0.0193618 -0.0187374" mass="0.13302" fullinertia="7.11023e-05 3.43747e-05 8.32871e-05 4.95503e-07 -2.11308e-07 -8.04526e-07"/>
+                <!-- Part m25_61 -->
+                <geom type="mesh" class="visual" pos="-0.029004 0.0288656 -0.001" quat="0.707107 1.78561e-16 -1.22125e-15 -0.707107" mesh="m25" material="m25_material"/>
+                <!-- Part m25_62 -->
+                <geom type="mesh" class="visual" pos="-0.029004 0.02035 0.0104406" quat="0.5 0.5 0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part m25_63 -->
+                <geom type="mesh" class="visual" pos="-0.032754 0.0288656 -0.03795" quat="2.57396e-16 0.707107 -0.707107 2.20998e-16" mesh="m25" material="m25_material"/>
+                <!-- Part m25_64 -->
+                <geom type="mesh" class="visual" pos="-0.029004 0.02035 -0.0100594" quat="0.5 0.5 0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part m25_65 -->
+                <geom type="mesh" class="visual" pos="-0.029004 0.00836556 -0.001" quat="0.707107 1.78561e-16 -1.22125e-15 -0.707107" mesh="m25" material="m25_material"/>
+                <!-- Part m25_66 -->
+                <geom type="mesh" class="visual" pos="-0.032754 0.0563 -0.0267906" quat="0.5 -0.5 -0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Part st3215_11 -->
+                <geom type="mesh" class="visual" pos="-0.0125 -0.01236 -0.01905" quat="0.707107 1.10137e-15 0.707107 -1.92199e-15" mesh="st3215" material="st3215_material"/>
+                <!-- Part heel_right -->
+                <geom type="mesh" class="visual" pos="-0.019004 0.037775 -0.018425" quat="2.12922e-16 -0.707107 0.707107 -1.13975e-15" mesh="heel_right" material="heel_right_material"/>
+                <!-- Part m25_67 -->
+                <geom type="mesh" class="visual" pos="-0.032754 0.00836556 -0.03795" quat="2.57396e-16 0.707107 -0.707107 2.20998e-16" mesh="m25" material="m25_material"/>
+                <!-- Part st3215_12 -->
+                <geom type="mesh" class="visual" pos="-0.0125 0.0384 -0.030785" quat="0.5 0.5 0.5 0.5" mesh="st3215" material="st3215_material"/>
+                <!-- Part m25_68 -->
+                <geom type="mesh" class="visual" pos="-0.032754 0.0563 -0.0472906" quat="0.5 -0.5 -0.5 -0.5" mesh="m25" material="m25_material"/>
+                <!-- Link right_foot -->
+                <body name="right_foot" pos="2.498e-15 0.01935 -0.018425" quat="0.5 -0.5 0.5 0.5">
+                  <!-- Joint from right_heel to right_foot -->
+                  <joint axis="0 0 1" name="right_foot_roll" type="hinge" range="-0.3490658503988659 0.3490658503988659" class="sts3215"/>
+        <joint name="right_foot_roll_backlash" pos="0 0 0" axis="0 0 1" class="backlash"/>
+                  <inertial pos="0.00019186 -0.0309233 0.0081147" mass="0.0798907" fullinertia="7.45694e-05 7.47396e-05 2.56103e-05 -3.67102e-07 -9.0495e-09 -2.66958e-06"/>
+                  <!-- Part m35_83 -->
+                  <geom type="mesh" class="visual" pos="0.007 -5.55112e-17 0.0405" quat="0.707107 5.4665e-16 -4.80741e-16 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_84 -->
+                  <geom type="mesh" class="visual" pos="0.01445 -0.0344009 0.0552245" quat="1.79699e-15 0.707107 -1.35267e-15 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_85 -->
+                  <geom type="mesh" class="visual" pos="0.01445 -0.026215 0.0416492" quat="1.79699e-15 0.707107 -1.35267e-15 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part right_foot_bottom_pla -->
+                  <geom type="mesh" class="visual" pos="0.13035 -0.0318479 0.00466169" quat="0.5 -0.5 -0.5 -0.5" mesh="right_foot_bottom_pla" material="right_foot_bottom_pla_material"/>
+                  <!-- Part ss_10_3 -->
+                  <geom type="mesh" class="visual" pos="0.00135312 -0.0238087 -0.0208" quat="1.47932e-15 1.57368e-15 0.707107 0.707107" mesh="ss_10" material="ss_10_material"/>
+                  <!-- Part right_foot_top -->
+                  <geom type="mesh" class="visual" pos="0.13145 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="right_foot_top" material="right_foot_top_material"/>
+                  <!-- Part ss_10_4 -->
+                  <geom type="mesh" class="visual" pos="-0.000253125 -0.0238087 0.0239605" quat="0.707107 -0.707107 1.87622e-15 -7.44996e-16" mesh="ss_10" material="ss_10_material"/>
+                  <!-- Part m35_86 -->
+                  <geom type="mesh" class="visual" pos="0.01445 -0.026215 -0.00783831" quat="1.79699e-15 0.707107 -1.35267e-15 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part right_foot_bottom_tpu -->
+                  <geom type="mesh" class="visual" pos="0.13035 -0.0318479 0.00466169" quat="0.5 -0.5 -0.5 -0.5" mesh="right_foot_bottom_tpu" material="right_foot_bottom_tpu_material"/>
+                  <geom type="mesh" class="collision" name="right_foot_bottom_tpu" pos="0.13035 -0.0318479 0.00466169" quat="0.5 -0.5 -0.5 -0.5" mesh="right_foot_bottom_tpu" material="right_foot_bottom_tpu_material"/>
+                  <!-- Part m35_87 -->
+                  <geom type="mesh" class="visual" pos="0.00335 -0.044215 -0.0223383" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_88 -->
+                  <geom type="mesh" class="visual" pos="0.00335 -0.044215 0.0316617" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_89 -->
+                  <geom type="mesh" class="visual" pos="0.007 0 -0.003" quat="5.13408e-16 -0.707107 -0.707107 -4.80166e-16" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_90 -->
+                  <geom type="mesh" class="visual" pos="-0.00335 -0.044215 -0.0103383" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_91 -->
+                  <geom type="mesh" class="visual" pos="1.43836e-17 0.007 -0.003" quat="5.13408e-16 -0.707107 -0.707107 -4.80166e-16" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_92 -->
+                  <geom type="mesh" class="visual" pos="0.01445 -0.026215 -0.0313258" quat="1.79699e-15 0.707107 -1.35267e-15 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_93 -->
+                  <geom type="mesh" class="visual" pos="0.01445 -0.026215 0.0181617" quat="1.79699e-15 0.707107 -1.35267e-15 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part right_foot_side -->
+                  <geom type="mesh" class="visual" pos="0.13145 -0.0318479 0.00579453" quat="0.5 -0.5 -0.5 -0.5" mesh="right_foot_side" material="right_foot_side_material"/>
+                  <!-- Part m35_94 -->
+                  <geom type="mesh" class="visual" pos="-0.00335 -0.044215 0.0196617" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_95 -->
+                  <geom type="mesh" class="visual" pos="-1.90195e-17 -0.007 -0.003" quat="5.13408e-16 -0.707107 -0.707107 -4.80166e-16" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_96 -->
+                  <geom type="mesh" class="visual" pos="-0.007 -5.55112e-17 0.0405" quat="0.707107 5.4665e-16 -4.80741e-16 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_97 -->
+                  <geom type="mesh" class="visual" pos="2.30231e-17 0.007 0.0405" quat="0.707107 5.4665e-16 -4.80741e-16 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_98 -->
+                  <geom type="mesh" class="visual" pos="-1.038e-17 -0.007 0.0405" quat="0.707107 5.4665e-16 -4.80741e-16 0.707107" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_99 -->
+                  <geom type="mesh" class="visual" pos="-0.007 0 -0.003" quat="5.13408e-16 -0.707107 -0.707107 -4.80166e-16" mesh="m35" material="m35_material"/>
+                  <!-- Part m35_100 -->
+                  <geom type="mesh" class="visual" pos="-8.81055e-17 -0.044215 0.00466169" quat="0.5 0.5 -0.5 0.5" mesh="m35" material="m35_material"/>
+                  <!-- Frame site_right_foot -->
+                  <site group="3" name="site_right_foot" pos="-3.78427e-16 -0.046225 0.00466169" quat="0.707107 -0.707107 -2.29935e-16 -2.07296e-15"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="left_foot_top.stl"/>
+    <mesh file="trunk_top.stl"/>
+    <mesh file="trunk_battery_box.stl"/>
+    <mesh file="bus_servo_adaptor.stl"/>
+    <mesh file="right_foot_bottom_pla.stl"/>
+    <mesh file="right_foot_bottom_tpu.stl"/>
+    <mesh file="body_bottom.stl"/>
+    <mesh file="left_foot_bottom_pla.stl"/>
+    <mesh file="battery_button.stl"/>
+    <mesh file="roll_bearing.stl"/>
+    <mesh file="m25.stl"/>
+    <mesh file="heel_right.stl"/>
+    <mesh file="18650_box.stl"/>
+    <mesh file="m_3.stl"/>
+    <mesh file="right_roll_motor_bottom.stl"/>
+    <mesh file="st3215.stl"/>
+    <mesh file="body_top.stl"/>
+    <mesh file="thigh.stl"/>
+    <mesh file="left_foot_bottom_tpu.stl"/>
+    <mesh file="18650.stl"/>
+    <mesh file="roll_to_pitch_top.stl"/>
+    <mesh file="imu.stl"/>
+    <mesh file="heel_left.stl"/>
+    <mesh file="trunk_bottom.stl"/>
+    <mesh file="m35.stl"/>
+    <mesh file="roll_to_pitch_down.stl"/>
+    <mesh file="left_roll_motor_top.stl"/>
+    <mesh file="right_foot_top.stl"/>
+    <mesh file="left_foot_side.stl"/>
+    <mesh file="m38.stl"/>
+    <mesh file="leg.stl"/>
+    <mesh file="zero2w.stl"/>
+    <mesh file="right_foot_side.stl"/>
+    <mesh file="zero2w_rack.stl"/>
+    <mesh file="right_roll_motor_top.stl"/>
+    <mesh file="ss_10.stl"/>
+    <mesh file="left_roll_motor_bottom.stl"/>
+    <material name="m38_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="m25_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="roll_bearing_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="m_3_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="trunk_battery_box_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="st3215_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="body_bottom_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="bus_servo_adaptor_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="imu_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="trunk_bottom_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="trunk_top_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="battery_button_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="zero2w_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="zero2w_rack_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="body_top_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="18650_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="18650_box_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="left_roll_motor_top_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="left_roll_motor_bottom_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="roll_to_pitch_down_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="m35_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="roll_to_pitch_top_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="thigh_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="leg_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="heel_left_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="ss_10_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="left_foot_top_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="left_foot_bottom_tpu_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="left_foot_side_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="left_foot_bottom_pla_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="right_roll_motor_top_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="right_roll_motor_bottom_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="heel_right_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="right_foot_bottom_pla_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="right_foot_top_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="right_foot_bottom_tpu_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="right_foot_side_material" rgba="0.647059 0.647059 0.647059 1"/>
+  </asset>
+  <actuator>
+    <position class="sts3215" name="left_hip_yaw" joint="left_hip_yaw" inheritrange="1"/>
+    <position class="sts3215" name="left_hip_roll" joint="left_hip_roll" inheritrange="1"/>
+    <position class="sts3215" name="left_hip_pitch" joint="left_hip_pitch" inheritrange="1"/>
+    <position class="sts3215" name="left_knee" joint="left_knee" inheritrange="1"/>
+    <position class="sts3215" name="left_foot_pitch" joint="left_foot_pitch" inheritrange="1"/>
+    <position class="sts3215" name="left_foot_roll" joint="left_foot_roll" inheritrange="1"/>
+    <position class="sts3215" name="right_hip_yaw" joint="right_hip_yaw" inheritrange="1"/>
+    <position class="sts3215" name="right_hip_roll" joint="right_hip_roll" inheritrange="1"/>
+    <position class="sts3215" name="right_hip_pitch" joint="right_hip_pitch" inheritrange="1"/>
+    <position class="sts3215" name="right_knee" joint="right_knee" inheritrange="1"/>
+    <position class="sts3215" name="right_foot_pitch" joint="right_foot_pitch" inheritrange="1"/>
+    <position class="sts3215" name="right_foot_roll" joint="right_foot_roll" inheritrange="1"/>
+  </actuator>
+  <equality/>
+</mujoco>
